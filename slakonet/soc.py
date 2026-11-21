@@ -68,12 +68,26 @@ def _p_LS_blocks():
     #   |1,0>  =  pz
     #   |1,-1> =  (px - i py)/sqrt(2)
     s2 = 2 ** 0.5
+    # Inverting the Condon-Shortley relations above:
+    #   px =    (|1,-1> - |1,+1>) / sqrt(2)
+    #   py = i  (|1,-1> + |1,+1>) / sqrt(2)
+    #   pz =     |1,0>
+    # U[m, real] = <m | real>, so BOTH py entries carry +i/sqrt(2). They
+    # read -i/sqrt(2) until Nov 2026, which is L.S with the spin y-axis
+    # reflected relative to the orbital frame: the matrix came out as
+    # -Lx.Sx + Ly.Sy - Lz.Sz = P (L.S) P with P = diag(-1,1,1). Its
+    # eigenvalues are those of L.S, so band splittings were unaffected
+    # and no test saw it, but the mixing against H is wrong -- and that
+    # is what sets the sign and size of a DMI vector. slakonet's basis
+    # really is the standard one: <s_A|H|p_mu^B> is the same number for
+    # B along +x, +y and +z, so no p orbital carries a flipped sign.
+    # The d block below already uses this convention (+i on dyz).
     # columns = (py, pz, px);  rows = (|-1>, |0>, |+1>)
     U = torch.tensor(
         [
-            [-1j / s2,    0.0,    1.0 / s2],   # <-1 | py,pz,px>
+            [1j / s2,     0.0,    1.0 / s2],   # <-1 | py,pz,px>
             [0.0,         1.0,    0.0      ],   # <0|
-            [-1j / s2,    0.0,    -1.0 / s2],   # <+1|
+            [1j / s2,     0.0,    -1.0 / s2],   # <+1|
         ],
         dtype=torch.complex128,
     )
