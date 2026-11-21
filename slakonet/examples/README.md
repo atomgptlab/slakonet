@@ -74,6 +74,24 @@ is the building block for the million-atom regime.
 | `build_v1a_extended.py` | Builds a model straight from a directory of reference `.skf` files ([Zenodo](https://zenodo.org/records/14289468)), over all 75 elements they cover. `--check slakonet_v1a` verifies the shared pairs against the cached v1a (they match to 0.000e+00 — v1a's H/S are the untrained tables). |
 | `build_v1a_full.py` | Builds `slakonet_v1a_full` by overlaying `slakonet_v1a` onto the 75-element untrained set: `v1a` wins on all 4096 pairs it defines (so energies match `v1a` exactly, and its 496 refit repulsive splines are preserved), the base fills the other 1529. Result: untrained H/S everywhere, over the full 75-element range. Writes into the slakonet cache, so `default_model("slakonet_v1a_full")` finds it. |
 | `recalibrate_mu.py` | Recalibrate per-element chemical potentials against a given parameter set (they are model-specific). |
+## Magnetic exchange and magnons (slakonet → TB2J)
+
+Need `pip install TB2J`. Background and equations:
+`docs/guide/magnetic-exchange.md` and `docs/magnetism-technical-report.md`.
+
+| script | what it does |
+| --- | --- |
+| `fe2o3_soc_dmi.py` | **Non-collinear / SOC.** α-Fe2O3 (hematite) in its neutron-scattering AFM order: converges the collinear Stoner + U + SCC model, adds on-site ζL·S (ζ3d from NIST), runs TB2J `ExchangeNCL` with the spin axis along x, y and z and merges them into J_iso, symmetric J_ani and DMI per shell. J3/J4 ≈ +36/+27 meV (INS +32/+25), D = 0 on centrosymmetric bonds, D_ij = −D_ji. `--no-soc` checks that D = J_ani = 0 without SOC; `--quick` for a smoke test. ~1–2 min. |
+| `tb2j_benchmark.py` | Collinear J of the experimental benchmark set against INS spin-wave fits (needs the benchmark database). |
+
+The `slakonet2J` command (installed with the package) runs the collinear
+workflow on a structure file; `slakonet2J --help` lists the options.
+
+Research scripts used to fit the U table and to train the SK corrections
+on in-house VASP DFT+U data (they need that data; read them before running):
+`fit_stoner_table.py`, `fit_with_dft.py`, `collect_dft_exchange.py`,
+`collect_round4.py`, `analyze_dft_uscan.py`, `analyze_round4.py`,
+`train_spin_bands.py`, `analyze_spin_training.py`.
 
 ## Training / model building / SKF tooling (developer-oriented)
 
