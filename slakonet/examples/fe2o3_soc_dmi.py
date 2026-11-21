@@ -17,6 +17,11 @@ slakonet gives the tight-binding Hamiltonian, TB2J the exchange tensor:
 SOC is applied once, on top of the converged collinear potential
 (force-theorem / one-shot SOC, as in TB2J's split-SOC workflow).
 
+Cap the thread count before running this -- ``OMP_NUM_THREADS=4`` or so.
+TB2J's eigenvector preparation oversubscribes a many-core machine badly:
+on a 24-core box it takes 20-70 s per spin axis with threads unconstrained
+against 1.4 s at 4 threads, turning a 73 s run into a 178 s one.
+
 Expected result (default settings, ~80 s on 4 CPU cores; Fe 3.95 mu_B):
 
     shell  d (A)  JS2 (meV)  |D| (meV)  max|J_ani| (meV)

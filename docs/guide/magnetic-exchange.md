@@ -262,7 +262,8 @@ merged, spin_model = gen_exchange_slakonet_soc(
 ```
 
 Runnable example: `slakonet/examples/fe2o3_soc_dmi.py` (α-Fe2O3, full
-tensor and DMI per shell, about 1–2 min).
+tensor and DMI per shell, about 1–2 min with `OMP_NUM_THREADS=4`;
+`--quick` for a smoke test).
 
 The approach is one-shot, following the force theorem, as in TB2J's
 split-SOC workflow:
@@ -328,6 +329,16 @@ original scheme, which had three problems:
 - its Klopman–Ohno γ covered only the atoms inside the cell, so results
   depended on where the atoms sit in the cell;
 - it used linear mixing.
+
+Because the default changed, **any SCC number from before this release
+moves**, not only magnetic ones. On rocksalt NiO the first problem alone
+takes U(O) from 0 to 0.489 Ha, which shifts the SCC total energy by about
+11.5 eV and — this is the part a constant offset would not do — changes
+energy *differences*: on an E(a) scan at a = 4.00/4.17/4.35 Å the legacy
+scheme puts the minimum at the compressed 4.00 Å
+(ΔE = −0.74 eV relative to 4.17), while the corrected one makes 4.17 Å
+the minimum (ΔE = +0.17 eV), i.e. the experimental lattice constant. Pass
+`scc_legacy=True` to reproduce an older result, not to get a better one.
 
 It does not converge for FeF2 or MnF2 and gives unphysical charges for
 Cr2O3.

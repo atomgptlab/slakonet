@@ -81,7 +81,7 @@ Need `pip install TB2J`. Background and equations:
 
 | script | what it does |
 | --- | --- |
-| `fe2o3_soc_dmi.py` | **Non-collinear / SOC.** α-Fe2O3 (hematite) in its neutron-scattering AFM order: converges the collinear Stoner + U + SCC model, adds on-site ζL·S (ζ3d from NIST), runs TB2J `ExchangeNCL` with the spin axis along x, y and z and merges them into J_iso, symmetric J_ani and DMI per shell. J3/J4 ≈ +36/+27 meV (INS +32/+25), D = 0 on centrosymmetric bonds, D_ij = −D_ji. `--no-soc` checks that D = J_ani = 0 without SOC; `--quick` for a smoke test. ~1–2 min. |
+| `fe2o3_soc_dmi.py` | **Non-collinear / SOC.** α-Fe2O3 (hematite) in its neutron-scattering AFM order: converges the collinear Stoner + U + SCC model, adds on-site ζL·S (ζ3d from NIST), runs TB2J `ExchangeNCL` with the spin axis along x, y and z and merges them into J_iso, symmetric J_ani and DMI per shell. J3/J4 ≈ +42/+29 meV (INS +32/+25), D = 0 on centrosymmetric bonds, D_ij = −D_ji. `--no-soc` checks that D = J_ani = 0 without SOC; `--quick` for a smoke test. ~1–2 min on 4 threads; cap `OMP_NUM_THREADS` (see the script's docstring), or TB2J's eigenvector preparation oversubscribes a many-core box and the run takes 2–3x longer. |
 | `tb2j_benchmark.py` | Collinear J of the experimental benchmark set against INS spin-wave fits (needs the benchmark database). |
 
 The `slakonet2J` command (installed with the package) runs the collinear

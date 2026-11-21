@@ -349,6 +349,14 @@ integrals.
     0.23 meV for J₄;
   - J₃ = 36.4 meV against 32.0 (INS), and J₄ = 27.4 against 25.0.
 
+  Those four numbers were obtained with the universal U = 2.97 eV that was
+  the default when this section was written. The default is now the
+  anion-class U (2.74 eV for an oxide), which gives J₃ = +42.2 and
+  J₄ = +29.2 meV with |D| = 0.38 and 0.40 meV. Running
+  `slakonet/examples/fe2o3_soc_dmi.py` reproduces the second set, not the
+  first; the table in §8.1 and the ×2 statistics above it are likewise on
+  the old universal U and were not recomputed for the new default.
+
 ## 6. Data
 
 ### 6.1 Experimental exchange constants
@@ -691,8 +699,8 @@ Benchmark examples (JS² in meV, J > 0 AFM):
 |---|---|---|---|
 | NiO | J₂ | 21.9 | 19.0 |
 | NiO | J₁ | −0.3 | −1.4 |
-| α-Fe₂O₃ | J₃ | 36.4 | 32.0 |
-| α-Fe₂O₃ | J₄ | 27.4 | 25.0 |
+| α-Fe₂O₃ | J₃ | 36.4 (42.2) | 32.0 |
+| α-Fe₂O₃ | J₄ | 27.4 (29.2) | 25.0 |
 | hcp Co | J₁ | −23 to −29 | −27.5 (LKAG) |
 
 ### 8.2 Known limits

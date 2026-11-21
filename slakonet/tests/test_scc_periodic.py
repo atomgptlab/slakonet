@@ -116,3 +116,37 @@ def test_legacy_scc_unchanged(model):
     assert info["delta_q"].numpy() == pytest.approx(
         [-0.06657, 0.06656], abs=2e-4
     )
+
+
+def test_corrected_scc_puts_nio_minimum_at_the_experimental_lattice(model):
+    """The user-visible consequence of ``scc_legacy`` defaulting to False.
+
+    The legacy rule took U from the highest-l shell of the *basis*, and O's
+    basis carries an empty d shell, so oxygen ran with U = 0 -- no Hubbard
+    penalty on the anion of every oxide. Fixing it moves NiO's SCC total
+    energy by ~11.5 eV, and that is not a constant offset: it changes
+    energy differences. Legacy puts the minimum of E(a) at a compressed
+    4.00 A; the corrected scheme puts it at 4.17 A, the experimental value.
+    """
+    E = {}
+    for a in (4.00, 4.17, 4.35):
+        atoms = bulk("NiO", "rocksalt", a=a)
+        calc = SimpleDftb(
+            Geometry.from_ase_atoms([atoms]),
+            model,
+            kpoints=torch.tensor([3, 3, 3]),
+            device="cpu",
+            compute_forces=False,
+            include_dos_data=False,
+            use_scc=True,
+            scc_legacy=False,
+        )
+        E[a] = float(calc.calculate()["energy"])
+    assert (
+        E[4.17] < E[4.00] and E[4.17] < E[4.35]
+    ), f"E(4.00)={E[4.00]:.4f} E(4.17)={E[4.17]:.4f} E(4.35)={E[4.35]:.4f}"
+    # and oxygen really does carry a Hubbard U now
+    skfs = model.get_updated_skfs()
+    shells = {8: [0, 1, 2]}
+    assert atom_U_from_skf(skfs, 8, shells) > 0.1
+    assert atom_U_from_skf(skfs, 8, shells, legacy=True) == 0.0
