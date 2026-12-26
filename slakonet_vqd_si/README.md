@@ -22,6 +22,9 @@ environment if `numba` conflicts with the NumPy that SlakoNet uses.
 | `fig_si_bands.py` | Fig. S1 (Si, `s,p` vs `s,p,d`) | `fig_si_bands.pdf` |
 | `fig_sweep.py` | Fig. 3 (ansatz and optimizer sweep) | `fig_sweep.pdf` |
 | `fetch_hardware.py` | finished IBM jobs, read-only (needs an API key in `~/.ibm_quantum_key` and access to the instance) | `data/hardware_*.json` |
+| `make_gamma_states.py` | Nb and ZrN states at Gamma for the hardware runs | `data/gamma_*.npz` |
+| `submit_gamma.py` | submits them to IBM Quantum (only with `--submit`; uses QPU time) | (prints the job ID) |
+| `fetch_gamma.py` | finished Nb and ZrN jobs, read-only | `data/hardware_gamma_*.json` |
 | `fig_hardware.py` | Fig. 4 (IBM hardware) and the errors quoted in the text | `fig_hardware_bands.pdf` |
 | `ibm_lookup.py` | lists the instances, backends and jobs a key can see | (prints) |
 | `fig8_dmft_metals.py` | Table S1 (DMFT, metals) | `dmft_metals.json`, `fig_dmft.pdf` |
@@ -53,6 +56,8 @@ To download the hardware data again (requires `qiskit-ibm-runtime`):
 python fetch_hardware.py raw dchk67e3bgfs73dm8os0 data
 python fetch_hardware.py level1 dchk67m3bgfs73dm8ot0 data
 python fetch_hardware.py zne dchk67kf4m3s73cc1f4g data
+python fetch_gamma.py Nb dcnurb63bgfs73dvdcs0
+python fetch_gamma.py ZrN dcnurb4f4m3s73cl6h4g
 ```
 
 ## Notes
