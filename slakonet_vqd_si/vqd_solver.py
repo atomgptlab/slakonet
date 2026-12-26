@@ -1,5 +1,5 @@
 """
-vqd_solver.py -- noiseless statevector VQD used for the simulator results.
+vqd_solver.py: noiseless statevector VQD used for the simulator results.
 
 Implements the algorithm of jarvis-tools HermitianSolver.run_vqd (deflation
 H_j = H + sum_i (E_max - e_i)|psi_i><psi_i|, with E_max from a VQE on -H) with

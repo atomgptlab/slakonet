@@ -1,5 +1,5 @@
 """
-make_hamiltonians.py -- H(k) and S(k) for the six VQD benchmark materials.
+make_hamiltonians.py: H(k) and S(k) for the six VQD benchmark materials.
 
 Evaluates SlaKoNet along the standard high-symmetry path (line density 10),
 keeps s,p on main-group atoms and s,p,d on transition metals (Si_spd: s,p,d on

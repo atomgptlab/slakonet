@@ -1,5 +1,5 @@
 """
-submit_gamma.py -- submit the VQD-fitted states at Gamma to IBM Quantum.
+submit_gamma.py: submit the VQD-fitted states at Gamma to IBM Quantum.
 
 Usage: python submit_gamma.py MATERIAL MAX_SECONDS [--submit]
 Without --submit the circuits are only transpiled and checked.

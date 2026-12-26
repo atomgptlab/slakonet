@@ -1,5 +1,5 @@
 """
-fig6_hardware.py -- reproduces main-text Fig. 6.
+fig6_hardware.py: reproduces main-text Fig. 6.
 
 Retrieves the IBM Quantum hardware job (workload d7fjjt21u7fs739m3geg, backend
 ibm_boston) via the Qiskit Runtime service and plots the 50 energy evaluations

@@ -1,5 +1,5 @@
 """
-fig_hardware.py -- hardware energies minus exact eigenvalues for the four Al
+fig_hardware.py: hardware energies minus exact eigenvalues for the four Al
 bands at Gamma, X and L (data/hardware_*.json, written by fetch_hardware.py)
 and for all Nb and ZrN bands at Gamma (data/hardware_gamma_*.json, written by
 fetch_gamma.py).

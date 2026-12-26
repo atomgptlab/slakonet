@@ -1,4 +1,4 @@
-# Supplementary scripts -- SlaKoNet-VQD
+# Supplementary scripts for SlaKoNet-VQD
 
 Runnable Python scripts and data for the figures and tables of this work.
 Figures are written to `figures/`.

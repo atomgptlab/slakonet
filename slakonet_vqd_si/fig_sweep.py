@@ -1,5 +1,5 @@
 """
-fig_sweep.py -- ansatz and optimizer sweep figure for Si (data/sweep_Si.csv,
+fig_sweep.py: ansatz and optimizer sweep figure for Si (data/sweep_Si.csv,
 written by `python run_vqd.py sweep`).
 
 Run:  python fig_sweep.py

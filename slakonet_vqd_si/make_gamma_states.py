@@ -1,5 +1,5 @@
 """
-make_gamma_states.py -- VQD-fitted states at Gamma for the hardware runs.
+make_gamma_states.py: VQD-fitted states at Gamma for the hardware runs.
 
 1. Orbitals are assigned to computational basis states so that few
    qubit-wise commuting groups (measurement settings) are needed. This

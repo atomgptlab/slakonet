@@ -1,5 +1,5 @@
 """
-fig_schematics.py -- workflow diagram and 2-qubit ansatz circuit.
+fig_schematics.py: workflow diagram and 2-qubit ansatz circuit.
 
 Run:  python fig_schematics.py      (needs qiskit and pylatexenc)
 Out:  figures/fig_pipeline.pdf, figures/fig_ansatz.pdf

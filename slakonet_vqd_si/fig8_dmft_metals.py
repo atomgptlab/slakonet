@@ -1,5 +1,5 @@
 """
-fig8_dmft_metals.py -- reproduces the main-text DMFT-metals table.
+fig8_dmft_metals.py: reproduces the main-text DMFT-metals table.
 
 SlakoNet + DMFT(IPT) for the superconductor panel (Al, V, Ta, Nb, ZrN).
 Panel (a): correlated spectral function of V for several U.

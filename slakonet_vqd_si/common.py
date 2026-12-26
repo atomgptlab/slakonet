@@ -1,5 +1,5 @@
 """
-common.py -- shared routines for the SlaKoNet-VQD supplementary scripts.
+common.py: shared routines for the SlaKoNet-VQD supplementary scripts.
 
 Provides:
   * ipt_dmft        : real-axis IPT-DMFT impurity solver (returns A, Sigma, Z)

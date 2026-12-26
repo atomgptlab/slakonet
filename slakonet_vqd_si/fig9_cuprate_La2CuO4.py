@@ -1,5 +1,5 @@
 """
-fig9_cuprate_La2CuO4.py -- reproduces the main-text cuprate DMFT figure.
+fig9_cuprate_La2CuO4.py: reproduces the main-text cuprate DMFT figure.
 
 SlakoNet + DMFT(IPT) for the cuprate La2CuO4 (JVASP-7907).
 Panel (a): Z(U) for the full multi-band DOS (diluted) vs the low-energy

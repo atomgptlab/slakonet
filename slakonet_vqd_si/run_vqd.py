@@ -1,5 +1,5 @@
 """
-run_vqd.py -- all noiseless VQD results of the paper.
+run_vqd.py: all noiseless VQD results of the paper.
 
     python run_vqd.py bands    data/vqd_bands_<material>.npz (circuit6, COBYLA;
                                reps=5, or 6 for the 5-qubit Si_spd)

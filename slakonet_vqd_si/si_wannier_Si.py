@@ -1,5 +1,5 @@
 """
-si_wannier_Si.py -- DFT+Wannier vs SlakoNet band comparison for silicon
+si_wannier_Si.py: DFT+Wannier vs SlakoNet band comparison for silicon
 (main text, "Comparison to a DFT+Wannier baseline").
 
 Downloads the JARVIS Wannier tight-binding Hamiltonian for Si (JVASP-1002),

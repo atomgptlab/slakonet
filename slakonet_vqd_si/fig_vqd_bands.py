@@ -1,5 +1,5 @@
 """
-fig_vqd_bands.py -- VQD band-structure figure from data/ham_*.npz and
+fig_vqd_bands.py: VQD band-structure figure from data/ham_*.npz and
 data/vqd_lbfgs_*.npz (see make_hamiltonians.py and run_vqd.py).
 
 Run:  python fig_vqd_bands.py

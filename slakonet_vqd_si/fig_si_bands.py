@@ -1,5 +1,5 @@
 """
-fig_si_bands.py -- silicon band structure: s,p truncation vs full s,p,d basis.
+fig_si_bands.py: silicon band structure: s,p truncation vs full s,p,d basis.
 
 Builds H(k) and S(k) for Si (JVASP-1002) with SlaKoNet and solves the
 generalized eigenproblem H c = E S c by exact diagonalization, once with the
