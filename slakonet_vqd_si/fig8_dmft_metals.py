@@ -25,7 +25,7 @@ MATS = [
     ("V", "3d"),
     ("Nb", "4d"),
     ("Ta", "5d"),
-    ("ZrN", "nitride"),
+    ("ZrN", "Zr 4d"),
     ("Al", "sp"),
 ]
 N = 32  # k-grid per axis; N(E_F) of Al needs a dense grid
