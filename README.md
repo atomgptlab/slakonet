@@ -1,7 +1,7 @@
 # SlakoNet
 
 SlaKoNet learns Slater-Koster tight-binding Hamiltonian matrix elements
-across 65 elements using automatic differentiation, trained on JARVIS-DFT
+across 64 elements using automatic differentiation, trained on JARVIS-DFT
 data with the Tran-Blaha modified Becke-Johnson (TBmBJ) functional
 (>20,000 materials). It reaches 0.74 eV MAE for band gaps against
 experiment, versus 1.14 eV for standard GGA, while keeping the cost and
@@ -11,7 +11,7 @@ interpretability of tight binding.
 
 ## Key Features
 
-- **Universal parameterization**: 65 elements and their combinations
+- **Universal parameterization**: 64 elements and their combinations
 - **Physics-informed**: Slater-Koster tight-binding formalism
 - **Accurate**: 0.74 eV MAE for band gaps vs experiment
 - **Scalable**: GPU-accelerated, >10,000 atoms with the sparse solver
@@ -92,7 +92,7 @@ repulsive is too apart from 496 pairs that were refit. Nothing was
 retrained away from anything else, which is what keeps its equations of
 state physical — Si `B0` = 101 GPa against 89 GPa DFT, where
 `slakonet_v1`'s retrained H/S give 9261 GPa for Al against 69 GPa DFT.
-What `v1a` lacks is reach: it stops at the 64 elements with Z ≤ 65,
+What `v1a` lacks is reach: it stops at the 64 elements,
 while the reference tables cover 75.
 
 `slakonet_v1a_full` closes that gap without giving up `v1a`: untrained

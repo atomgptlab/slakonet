@@ -9,7 +9,7 @@ so, as with any tight-binding method.
 
 ## Which elements are supported?
 
-SlaKoNet covers **65 elements** of the periodic table and their
+SlaKoNet covers **64 elements** of the periodic table and their
 combinations. Compounds containing unsupported elements (mostly heavy
 lanthanides/actinides) cannot be evaluated.
 

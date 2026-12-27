@@ -10,7 +10,7 @@ Checked directly against the reference Slater-Koster tables that
   whose repulsive splines were refit. Those refits are the reason not
   to simply rebuild v1a from the skf files and be done with it.
 
-What v1a lacks is reach: it stops at the 64 elements with Z <= 65, while
+What v1a lacks is reach: it stops at the 64 elements, while
 the reference tables cover 75 (adding He, Ne, Ar, Kr, Xe, Rn, Po, At,
 Ra, Th and Lu). So build the untrained set over all 75 elements
 (``build_v1a_extended.py``) and overlay v1a onto it. Every pair then
