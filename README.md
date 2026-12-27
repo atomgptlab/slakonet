@@ -92,7 +92,7 @@ repulsive is too apart from 496 pairs that were refit. Nothing was
 retrained away from anything else, which is what keeps its equations of
 state physical — Si `B0` = 101 GPa against 89 GPa DFT, where
 `slakonet_v1`'s retrained H/S give 9261 GPa for Al against 69 GPa DFT.
-What `v1a` lacks is reach: it stops at the 64 elements,
+What `v1a` lacks is reach: it stops at 64 elements,
 while the reference tables cover 75.
 
 `slakonet_v1a_full` closes that gap without giving up `v1a`: untrained

@@ -3,7 +3,7 @@
 ``slakonet_v1a`` is an untrained Slater-Koster set -- its H/S and its
 repulsive come straight from the reference tables, never retrained
 against each other, which is what keeps its equations of state physical.
-But it was built over only the 64 elements, so anything
+But it was built over only 64 elements, so anything
 containing a noble gas, Po, At, Ra, Th or Lu simply cannot be run.
 
 The reference tables themselves reach 75 elements. This script rebuilds
