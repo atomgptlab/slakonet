@@ -368,3 +368,15 @@ If you use SlakoNet in your research, please cite:
 }
 ```
 
+If you use SlaKoNet Hamiltonians with variational quantum algorithms (scripts in
+[`slakonet_vqd_si`](slakonet_vqd_si)), please also cite [arXiv:2607.09761](https://arxiv.org/abs/2607.09761):
+
+```bibtex
+@article{ajith2026slakonetvqd,
+  title={SlaKoNet-VQD: A universal Slater-Koster tight-binding Hamiltonian for variational quantum band-structure calculations on near-term hardware},
+  author={Ajith, Akshaya and Lee, Jaehyung and Campbell, Charles Rhys and Choudhary, Kamal},
+  journal={arXiv preprint arXiv:2607.09761},
+  doi={10.48550/arXiv.2607.09761},
+  year={2026}
+}
+```

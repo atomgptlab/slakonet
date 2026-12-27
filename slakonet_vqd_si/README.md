@@ -1,6 +1,7 @@
 # Supplementary scripts for SlaKoNet-VQD
 
-Runnable Python scripts and data for the figures and tables of this work.
+Runnable Python scripts and data for the figures and tables of the revised version of
+[arXiv:2607.09761](https://arxiv.org/abs/2607.09761).
 Figures are written to `figures/`.
 
 ## Dependencies
