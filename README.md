@@ -348,7 +348,7 @@ SlakoNet employs a neural network to learn distance-dependent Slater-Koster para
 
 ## Limitations
 
-- Limited to elements Z ≤ 65
+- The default parameter set covers 64 elements from H to Bi (no noble gases, and no lanthanides from Ce to Lu)
 - Trained on specific meta-GGA DFT (TBmBJ)
 - Discrepancies in conduction band descriptions
 - No self-consistent cycle
