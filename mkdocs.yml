@@ -99,6 +99,7 @@ nav:
       - Fermi surfaces: guide/fermi-surface.md
       - Band-gap screening: guide/bandgap-screening.md
       - Formation energies: guide/formation-energy.md
+      - Exchange and magnons: guide/magnons.md
   - Reference:
       - How it works: methodology.md
       - Performance: performance.md

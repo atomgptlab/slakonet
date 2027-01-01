@@ -13,6 +13,7 @@ setuptools.setup(
     author_email="kchoudh2@jhu.edu",
     description="slakonet",
     install_requires=requirements,
+    extras_require={"magnon": ["TB2J"]},
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/atomgptlab/slakonet",
