@@ -14,7 +14,7 @@ setuptools.setup(
     description="slakonet",
     install_requires=requirements,
     # slakonet -> TB2J exchange (slakonet.tb2j_interface, slakonet.tb2j_ncl)
-    extras_require={"magnetism": ["TB2J>=0.9.19"]},
+    extras_require={"magnetism": ["TB2J>=0.9.19"], "magnon": ["TB2J"]},
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/atomgptlab/slakonet",

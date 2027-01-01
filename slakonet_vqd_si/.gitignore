@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# script outputs
+/*.json
+/fig_*.pdf
+/figures/

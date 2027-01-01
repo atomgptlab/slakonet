@@ -1,7 +1,7 @@
 # SlakoNet
 
 SlaKoNet learns Slater-Koster tight-binding Hamiltonian matrix elements
-across 65 elements using automatic differentiation, trained on JARVIS-DFT
+across 64 elements using automatic differentiation, trained on JARVIS-DFT
 data with the Tran-Blaha modified Becke-Johnson (TBmBJ) functional
 (>20,000 materials). It reaches 0.74 eV MAE for band gaps against
 experiment, versus 1.14 eV for standard GGA, while keeping the cost and
@@ -11,7 +11,7 @@ interpretability of tight binding.
 
 ## Key Features
 
-- **Universal parameterization**: 65 elements and their combinations
+- **Universal parameterization**: 64 elements and their combinations
 - **Physics-informed**: Slater-Koster tight-binding formalism
 - **Accurate**: 0.74 eV MAE for band gaps vs experiment
 - **Scalable**: GPU-accelerated, >10,000 atoms with the sparse solver
@@ -92,7 +92,7 @@ repulsive is too apart from 496 pairs that were refit. Nothing was
 retrained away from anything else, which is what keeps its equations of
 state physical — Si `B0` = 101 GPa against 89 GPa DFT, where
 `slakonet_v1`'s retrained H/S give 9261 GPa for Al against 69 GPa DFT.
-What `v1a` lacks is reach: it stops at the 64 elements with Z ≤ 65,
+What `v1a` lacks is reach: it stops at 64 elements,
 while the reference tables cover 75.
 
 `slakonet_v1a_full` closes that gap without giving up `v1a`: untrained
@@ -305,6 +305,50 @@ sparse solver is the only option.
 
 ![SlakoNet timing](https://github.com/atomgptlab/slakonet/blob/main/slakonet/examples/timing.png)
 
+### Large cells: cube-and-halo mode
+
+For energies and forces of large periodic cells, `cube_halo=True` cuts
+the cell into cubes of about `cube` Å, solves each cube together with a
+`halo` Å halo as a finite cluster, and keeps the cube's share of the band
+energy and electrons, with one Fermi level for the whole cell
+(`slakonet/cube_halo.py`). H and S are assembled sparsely, so GPU memory
+is set by one piece and time grows linearly with the number of atoms.
+
+```python
+from ase.build import bulk
+from slakonet.optim import default_model
+from slakonet.ase_calc import SlaKoNetCalculator
+
+si = bulk("Si", "diamond", a=5.43, cubic=True).repeat(23)  # 97,336 atoms
+si.calc = SlaKoNetCalculator(default_model().float(), cube_halo=True,
+                             halo=8.0)
+si.get_potential_energy(); si.get_forces()
+```
+
+Unlike the halo of a message-passing force field this is an
+approximation: the error falls with the halo width. Against an exact
+calculation of 1,728 rattled Si atoms (Gamma point):
+
+| halo (Å) | energy error (meV/atom) | force RMSE (meV/Å) |
+| ---: | ---: | ---: |
+| 4 | 34–60 | 71–83 |
+| 6 | 6–10 | 10–13 |
+| 8 | 2.5–4.5 | 4–6 |
+| 10 | 0.7–0.9 | 1.8–2.0 |
+
+On one NVIDIA GB10, 97,336 Si atoms (8 Å halo, 1,728 pieces of up to
+1,000 atoms, float32 eigensolves) took 2.2 h for the energy and 4.5 h
+with forces, with 2.6 GB peak GPU memory; the dense path stops at 2,744
+atoms (energy) and 1,728 atoms (forces) on the same machine. Converge the
+halo for your system: metals and cells with gap states need wider halos.
+The mode is Gamma-like (`kpoints` is ignored), non-SCC, and gives no
+stress. `SparseSlakoNet.gamma_exact` in the same module gives the exact
+single-k-point result for a whole cell with sparse assembly (~10x faster
+and ~3x less memory than the dense path at 1,728 atoms).
+
+Note that `kpoints=(1, 1, 1)` in the dense path samples
+k = (1/2, 1/2, 1/2), not Gamma.
+
 ## Output Properties
 
 - Band structures along high-symmetry k-paths
@@ -328,7 +372,7 @@ SlakoNet employs a neural network to learn distance-dependent Slater-Koster para
 
 ## Limitations
 
-- Limited to elements Z ≤ 65
+- The default parameter set covers 64 elements from H to Bi (no noble gases, and no lanthanides from Ce to Lu)
 - Trained on specific meta-GGA DFT (TBmBJ)
 - Discrepancies in conduction band descriptions
 - No self-consistent cycle
@@ -349,3 +393,15 @@ If you use SlakoNet in your research, please cite:
 }
 ```
 
+If you use SlaKoNet Hamiltonians with variational quantum algorithms (scripts in
+[`slakonet_vqd_si`](slakonet_vqd_si)), please also cite [arXiv:2607.09761](https://arxiv.org/abs/2607.09761):
+
+```bibtex
+@article{ajith2026slakonetvqd,
+  title={SlaKoNet-VQD: A universal Slater-Koster tight-binding Hamiltonian for variational quantum band-structure calculations on near-term hardware},
+  author={Ajith, Akshaya and Lee, Jaehyung and Campbell, Charles Rhys and Choudhary, Kamal},
+  journal={arXiv preprint arXiv:2607.09761},
+  doi={10.48550/arXiv.2607.09761},
+  year={2026}
+}
+```

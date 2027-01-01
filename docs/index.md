@@ -22,7 +22,7 @@ structure across the periodic table.**
 
 SlaKoNet is a **parameter-optimization framework** that learns the
 Slater-Koster Hamiltonian matrix elements of tight-binding theory **across
-65 elements** of the periodic table using **automatic differentiation**.
+64 elements** of the periodic table using **automatic differentiation**.
 The parameters are optimized against density-functional-theory band
 structures from the JARVIS-DFT database (Tran-Blaha modified
 Becke-Johnson level), spanning more than 20,000 materials.
@@ -46,7 +46,7 @@ surfaces). SlaKoNet addresses both:
 
 -   :material-atom: **Universal**
 
-    One model covers 65 elements and their combinations — no per-system
+    One model covers 64 elements and their combinations — no per-system
     fitting.
 
 -   :material-flash: **Fast**

@@ -6,7 +6,7 @@ copy-paste-able. If you have not installed SlaKoNet yet, see
 
 ## 1. Load the model once
 
-SlaKoNet ships a trained model covering 65 elements. Load it **once** and
+SlaKoNet ships a trained model covering 64 elements. Load it **once** and
 reuse it — loading is the only slow step.
 
 ```python

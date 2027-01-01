@@ -9,7 +9,7 @@ structure cheap enough to screen thousands of materials.
 | --- | --- | --- |
 | Band-gap MAE vs experiment | **0.74 eV** | GGA functionals: 1.14 eV |
 | Training data | JARVIS-DFT, TBmBJ level | 20,000+ materials |
-| Element coverage | 65 elements | — |
+| Element coverage | 64 elements | — |
 
 The MBJ-level training data is what lets a tight-binding model reach
 gap accuracy competitive with much more expensive methods.
